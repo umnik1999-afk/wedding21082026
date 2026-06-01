@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Свадебное приглашение | Ангелина & Евгений</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #2c1310 0%, #1f0a07 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Georgia', serif;
+            padding: 24px 16px;
+        }
+
+        .invitation {
+            max-width: 600px;
+            width: 100%;
+            background: #FDF7F0;
+            border-radius: 36px;
+            box-shadow: 0 25px 45px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .color-bar {
+            height: 12px;
+            background: linear-gradient(90deg, #6E1E2A 0%, #8B6F5E 50%, #6B4E3A 100%);
+        }
+
+        .content {
+            padding: 36px 28px 42px;
+        }
+
+        .label {
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #9C6E4A;
+            margin-bottom: 16px;
+        }
+
+        .names {
+            font-size: 56px;
+            font-weight: 600;
+            font-family: 'Playfair Display', 'Georgia', serif;
+            color: #3A1C15;
+            margin: 8px 0 20px;
+        }
+
+        .names span {
+            font-size: 48px;
+            color: #9E3A4A;
+            margin: 0 6px;
+        }
+
+        .divider {
+            width: 60px;
+            height: 2px;
+            background: #D4B48C;
+            margin: 24px 0 20px;
+        }
+
+        .invite-line {
+            font-size: 17px;
+            line-height: 1.5;
+            color: #2E241F;
+            margin-bottom: 28px;
+        }
+
+        .day {
+            font-size: 52px;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+            color: #6E1E2A;
+        }
+
+        .location-card {
+            background: #EFE3D6;
+            border-radius: 28px;
+            padding: 18px 20px;
+            margin: 20px 0;
+        }
+
+        .location-name {
+            font-weight: 700;
+            font-size: 20px;
+            color: #4A2A1E;
+        }
+
+        .location-address {
+            font-size: 14px;
+            color: #7C5B42;
+            margin-top: 6px;
+        }
+
+        .time-detail {
+            margin-top: 14px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            border-top: 1px dashed #D1BBA6;
+            padding-top: 14px;
+        }
+
+        .time-item {
+            background: #FFFFFFC9;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 15px;
+            color: #5C2A1E;
+        }
+
+        .dresscode-block {
+            background: #F4EAE1;
+            border-radius: 28px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .dresscode-title {
+            font-size: 13px;
+            letter-spacing: 2px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: #8B4C3A;
+            margin-bottom: 12px;
+        }
+
+        .dresscode-colors {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 48px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .poll-block {
+            background: #6E1E2A;
+            border-radius: 28px;
+            padding: 22px 20px;
+            margin: 20px 0;
+            color: #FDF7F0;
+        }
+
+        .poll-title {
+            font-size: 18px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .alcohol-options {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .alcohol-btn {
+            background: rgba(253, 247, 240, 0.15);
+            border: 1px solid rgba(253, 247, 240, 0.4);
+            padding: 10px 18px;
+            border-radius: 60px;
+            font-size: 15px;
+            font-weight: 500;
+            color: #FDF7F0;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+
+        .alcohol-btn.selected {
+            background: #D4A373;
+            border-color: #FDF7F0;
+            color: #3A1C15;
+        }
+
+        .rsvp-input {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 60px;
+            border: none;
+            background: #FDF7F0;
+            font-size: 15px;
+            font-family: inherit;
+            margin-bottom: 12px;
+            box-sizing: border-box;
+        }
+
+        .send-btn {
+            width: 100%;
+            background: #D4A373;
+            border: none;
+            padding: 14px;
+            border-radius: 60px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #3A1C15;
+            font-family: inherit;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .send-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .success-message {
+            text-align: center;
+            font-size: 14px;
+            margin-top: 12px;
+            padding: 8px;
+            border-radius: 40px;
+            background: rgba(212, 163, 115, 0.3);
+            display: none;
+        }
+
+        .error-message {
+            text-align: center;
+            font-size: 14px;
+            margin-top: 12px;
+            padding: 8px;
+            border-radius: 40px;
+            background: rgba(255, 80, 80, 0.4);
+            display: none;
+        }
+
+        .palette {
+            text-align: center;
+            margin-top: 18px;
+            padding-top: 16px;
+            border-top: 1px solid #E6D3C2;
+        }
+
+        .palette-title {
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            color: #A07656;
+            margin-bottom: 14px;
+            text-transform: uppercase;
+        }
+
+        .palette-swatches {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 14px;
+        }
+
+        .swatch {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+        }
+
+        .map-link {
+            display: inline-block;
+            margin-top: 14px;
+            background: #6E1E2A;
+            color: #FDF7F0;
+            text-decoration: none;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-size: 13px;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 28px;
+            font-size: 12px;
+            color: #B28B67;
+        }
+
+        @media (max-width: 480px) {
+            .content { padding: 24px 20px 32px; }
+            .names { font-size: 44px; }
+            .day { font-size: 44px; }
+        }
+    </style>
+</head>
+<body>
+<div class="invitation">
+    <div class="color-bar"></div>
+    <div class="content">
+        <div class="label">save the date · wedding</div>
+        <div class="names">Ангелина <span>&</span> Евгений</div>
+        <div class="divider"></div>
+        <div class="invite-line">Приглашаем вас стать частью нашей истории.<br>Тёплый летний день, наполненный любовью и уютом.</div>
+
+        <div class="day">21 августа 2026</div>
+
+        <div class="location-card">
+            <div class="location-name">🏡 Отель «Пенаты»</div>
+            <div class="location-address">Советская улица, 1А<br>село Ширяево, городской округ Жигулёвск, Самарская область</div>
+            <div class="time-detail">
+                <span class="time-item">🍷 Сбор гостей 15:30</span>
+                <span class="time-item">✨ Церемония 16:00</span>
+                <span class="time-item">🍇 Фуршет & Ужин</span>
+            </div>
+        </div>
+
+        <div class="dresscode-block">
+            <div class="dresscode-title">Дресс-код · цветовая гамма</div>
+            <div class="dresscode-colors">
+                <div class="circle" style="background: #6E1E2A;"></div>
+                <div class="circle" style="background: #8B6F5E;"></div>
+                <div class="circle" style="background: #6B4E3A;"></div>
+                <div class="circle" style="background: #F5E6D3;"></div>
+            </div>
+        </div>
+
+        <div class="poll-block">
+            <div class="poll-title">🍷 Барное меню</div>
+            <div class="alcohol-options" id="alcoholOptions">
+                <button class="alcohol-btn" data-drink="🍷 Красное вино">🍷 Красное вино</button>
+                <button class="alcohol-btn" data-drink="🥂 Белое вино">🥂 Белое вино</button>
+                <button class="alcohol-btn" data-drink="🍸 Водка">🍸 Водка</button>
+                <button class="alcohol-btn" data-drink="🏺 Самогон">🏺 Самогон</button>
+                <button class="alcohol-btn" data-drink="🥃 Виски">🥃 Виски</button>
+            </div>
+            <input type="text" class="rsvp-input" id="guestName" placeholder="Ваше имя и фамилия *">
+            <input type="text" class="rsvp-input" id="guestPhone" placeholder="Телефон для связи (по желанию)">
+            <button class="send-btn" id="sendRSVP">📩 Подтвердить присутствие</button>
+            <div class="success-message" id="successMessage">✅ Спасибо! Ваш ответ отправлен. Ждём вас!</div>
+            <div class="error-message" id="errorMessage">❌ Ошибка отправки. Попробуйте ещё раз или свяжитесь с нами.</div>
+        </div>
+
+        <div class="palette">
+            <div class="palette-title">🎨 Палитра торжества</div>
+            <div class="palette-swatches">
+                <div class="swatch" style="background: #6E1E2A;"></div>
+                <div class="swatch" style="background: #8B6F5E;"></div>
+                <div class="swatch" style="background: #6B4E3A;"></div>
+                <div class="swatch" style="background: #D8C2A5;"></div>
+            </div>
+        </div>
+
+        <div style="text-align: center;">
+            <a class="map-link" href="https://yandex.ru/maps/?text=53.420014%2C50.020506" target="_blank">📍 Открыть на карте</a>
+        </div>
+
+        <div class="footer-note">✦ с нетерпением ждём встречи ✦<br>Ангелина & Евгений</div>
+    </div>
+</div>
+
+<script>
+    // ========== ДАННЫЕ ДЛЯ TELEGRAM (УЖЕ ВСТАВЛЕНЫ) ==========
+    const BOT_TOKEN = '7658728172:AAEsBH74cGFuMNF3VMWk8enISeeu6hcDCYE';
+    const CHAT_ID = '895327883';
+    // =========================================================
+    
+    let selectedDrink = null;
+    const drinkButtons = document.querySelectorAll('.alcohol-btn');
+    const sendBtn = document.getElementById('sendRSVP');
+    const guestNameInput = document.getElementById('guestName');
+    const guestPhoneInput = document.getElementById('guestPhone');
+    const successMsg = document.getElementById('successMessage');
+    const errorMsg = document.getElementById('errorMessage');
+
+    // Выбор напитка
+    drinkButtons.forEach(btn => {
+        btn.addEventListener('click', function() {
+            drinkButtons.forEach(b => b.classList.remove('selected'));
+            this.classList.add('selected');
+            selectedDrink = this.getAttribute('data-drink');
+        });
+    });
+
+    // Функция отправки в Telegram
+    async function sendToTelegram(message) {
+        const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+        try {
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    chat_id: CHAT_ID,
+                    text: message,
+                    parse_mode: 'HTML'
+                })
+            });
+            const data = await response.json();
+            return data.ok;
+        } catch (error) {
+            console.error('Ошибка:', error);
+            return false;
+        }
+    }
+
+    // Отправка ответа
+    sendBtn.addEventListener('click', async function() {
+        const guestName = guestNameInput.value.trim();
+        
+        // Скрываем старые сообщения
+        successMsg.style.display = 'none';
+        errorMsg.style.display = 'none';
+        
+        // Проверка имени
+        if (!guestName) {
+            alert('Пожалуйста, укажите ваше имя');
+            return;
+        }
+        
+        // Проверка выбора напитка
+        if (!selectedDrink) {
+            alert('Пожалуйста, выберите ваш предпочтительный напиток');
+            return;
+        }
+
+        // Блокируем кнопку на время отправки
+        sendBtn.disabled = true;
+        sendBtn.textContent = '⏳ Отправка...';
+        
+        const phone = guestPhoneInput.value.trim() || 'не указан';
+        const currentTime = new Date().toLocaleString('ru-RU');
+        
+        // Формируем красивое сообщение
+        const message = `
+🎉 <b>НОВЫЙ ГОСТЬ ПОДТВЕРДИЛ ПРИСУТСТВИЕ!</b> 🎉
+
+<b>👤 Имя:</b> ${guestName}
+<b>📞 Телефон:</b> ${phone}
+<b>🍷 Напиток:</b> ${selectedDrink}
+
+<b>📅 Мероприятие:</b> Свадьба Ангелины и Евгения
+<b>🗓 Дата:</b> 21 августа 2026
+<b>📍 Место:</b> с. Ширяево, Отель «Пенаты»
+
+<b>⏰ Время ответа:</b> ${currentTime}
+        `.trim();
+        
+        // Отправляем в Telegram
+        const sent = await sendToTelegram(message);
+        
+        if (sent) {
+            successMsg.style.display = 'block';
+            // Очищаем форму
+            guestNameInput.value = '';
+            guestPhoneInput.value = '';
+            drinkButtons.forEach(b => b.classList.remove('selected'));
+            selectedDrink = null;
+        } else {
+            errorMsg.style.display = 'block';
+        }
+        
+        // Разблокируем кнопку
+        sendBtn.disabled = false;
+        sendBtn.textContent = '📩 Подтвердить присутствие';
+        
+        // Скрываем сообщения через 5 секунд
+        setTimeout(() => {
+            successMsg.style.display = 'none';
+            errorMsg.style.display = 'none';
+        }, 5000);
+    });
+</script>
+</body>
+</html>
